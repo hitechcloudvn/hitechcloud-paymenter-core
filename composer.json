@@ -1,0 +1,25 @@
+{
+    "name": "hitechcloud/paymenter-core",
+    "description": "Shared Paymenter integration for HiTechCloud reseller extensions: server-extension base class, renewal listener, product import command, extension builder",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/hitechcloudvn/hitechcloud-paymenter-core",
+    "require": {
+        "php": ">=8.3",
+        "hitechcloud/reseller": "^0.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^2.1",
+        "squizlabs/php_codesniffer": "^3.10"
+    },
+    "repositories": [
+        {"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-reseller-php"},
+        {"type": "path", "url": "vendor-src/hitechcloud-sdk/sdk/php", "options": {"symlink": false, "versions": {"hitechcloud/sdk": "2.0.0"}}}
+    ],
+    "autoload": {"psr-4": {"HiTechCloud\\Paymenter\\": "src/"}},
+    "autoload-dev": {"psr-4": {"HiTechCloud\\Paymenter\\Tests\\": "tests/"}},
+    "bin": ["bin/build-extension"],
+    "config": {"sort-packages": true},
+    "minimum-stability": "stable"
+}

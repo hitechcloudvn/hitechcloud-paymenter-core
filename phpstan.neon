@@ -1,0 +1,5 @@
+parameters:
+  level: 5
+  paths: [src]
+  bootstrapFiles: [src/Testing/stubs.php, phpstan-stubs.php]
+  excludePaths: [src/Testing/stubs.php]

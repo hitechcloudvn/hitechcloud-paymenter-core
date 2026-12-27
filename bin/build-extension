@@ -1,0 +1,63 @@
+#!/usr/bin/env php
+<?php
+
+// Usage: build-extension <group> <out-dir> [version] [--class-only] [--vendor=<composer vendor dir>]
+// Writes <out-dir>/HiTechCloud<Group>/ : the extension class and (unless --class-only) lib/ with bundled libraries.
+
+declare(strict_types=1);
+
+$args = array_values(array_filter(array_slice($argv, 1), static fn ($a) => !str_starts_with($a, '--')));
+$opts = array_filter(array_slice($argv, 1), static fn ($a) => str_starts_with($a, '--'));
+[$group, $out] = [$args[0] ?? '', $args[1] ?? ''];
+$version = $args[2] ?? '0.1.0';
+$titles = ['cloudserver' => 'Cloud Server', 'gpu' => 'Cloud GPU', 'dedicated' => 'Dedicated Server & Colocation', 'storage' => 'Storage & Backup',
+    'hostingemail' => 'Hosting & Email', 'ssl' => 'SSL Certificates', 'dns' => 'DNS Hosting', 'licenses' => 'Software Licenses', 'services' => 'Managed & Network Services'];
+if (!isset($titles[$group]) || $out === '') {
+    fwrite(STDERR, "usage: build-extension <" . implode('|', array_keys($titles)) . "> <out-dir> [version] [--class-only] [--vendor=dir]\n");
+    exit(2);
+}
+$root = dirname(__DIR__);
+$class = 'HiTechCloud' . ucfirst($group);
+$dir = rtrim($out, '/') . '/' . $class;
+@mkdir($dir, 0755, true);
+$tpl = (string) file_get_contents($root . '/templates/extension/Extension.php');
+file_put_contents($dir . '/' . $class . '.php', strtr($tpl, ['{{CLASS}}' => $class, '{{TITLE}}' => $titles[$group], '{{GROUP}}' => $group, '{{VERSION}}' => $version]));
+if (in_array('--class-only', $opts, true)) {
+    echo $dir, "\n";
+    exit(0);
+}
+$vendor = null;
+foreach ($opts as $o) {
+    if (str_starts_with($o, '--vendor=')) {
+        $vendor = rtrim(substr($o, 9), '/');
+    }
+}
+$vendor ??= is_dir($root . '/vendor') ? $root . '/vendor' : dirname($root, 2);
+$sources = [
+    'paymenter-core' => [$root, ['src', 'LICENSE']],
+    'reseller' => [$vendor . '/hitechcloud/reseller', ['src', 'resources', 'LICENSE']],
+    'sdk' => [$vendor . '/hitechcloud/sdk', ['src', 'LICENSE']],
+];
+$copy = static function (string $from, string $to) use (&$copy): void {
+    if (is_dir($from)) {
+        @mkdir($to, 0755, true);
+        foreach (scandir($from) ?: [] as $f) {
+            if ($f !== '.' && $f !== '..' && $f !== 'Testing') {
+                $copy($from . '/' . $f, $to . '/' . $f);
+            }
+        }
+    } elseif (is_file($from)) {
+        copy($from, $to);
+    }
+};
+foreach ($sources as $name => [$base, $parts]) {
+    if (!is_dir($base . '/src')) {
+        fwrite(STDERR, "missing $base/src (run composer install first)\n");
+        exit(1);
+    }
+    foreach ($parts as $part) {
+        $copy($base . '/' . $part, $dir . '/lib/' . $name . '/' . $part);
+    }
+}
+copy($root . '/templates/extension/autoload.php', $dir . '/lib/autoload.php');
+echo $dir, "\n";
