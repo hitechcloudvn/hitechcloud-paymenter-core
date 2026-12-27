@@ -33,7 +33,6 @@ Provisioning lives in [hitechcloud-reseller-php](https://github.com/hitechcloudv
 ## Development
 
 ```bash
-git clone --depth 1 -b v2.0.0 https://github.com/hitechcloudvn/hitechcloud-sdk vendor-src/hitechcloud-sdk
 composer update
 vendor/bin/phpunit && vendor/bin/phpstan analyse && vendor/bin/phpcs
 bin/build-extension storage /path/to/paymenter/extensions/Servers

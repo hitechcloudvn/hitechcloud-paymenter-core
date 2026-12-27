@@ -33,7 +33,6 @@ Phần cấp phát nằm ở [hitechcloud-reseller-php](https://github.com/hitec
 ## Phát triển
 
 ```bash
-git clone --depth 1 -b v2.0.0 https://github.com/hitechcloudvn/hitechcloud-sdk vendor-src/hitechcloud-sdk
 composer update
 vendor/bin/phpunit && vendor/bin/phpstan analyse && vendor/bin/phpcs
 bin/build-extension storage /đường/dẫn/paymenter/extensions/Servers
