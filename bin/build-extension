@@ -50,6 +50,10 @@ $copy = static function (string $from, string $to) use (&$copy): void {
         copy($from, $to);
     }
 };
+// hitechcloud/sdk from Packagist keeps its PHP code in sdk/php/ (composer.json at the repository root)
+if (!is_dir($sources['sdk'][0] . '/src') && is_dir($sources['sdk'][0] . '/sdk/php/src')) {
+    $sources['sdk'][0] .= '/sdk/php';
+}
 foreach ($sources as $name => [$base, $parts]) {
     if (!is_dir($base . '/src')) {
         fwrite(STDERR, "missing $base/src (run composer install first)\n");
@@ -58,6 +62,9 @@ foreach ($sources as $name => [$base, $parts]) {
     foreach ($parts as $part) {
         $copy($base . '/' . $part, $dir . '/lib/' . $name . '/' . $part);
     }
+}
+if (!is_file($dir . '/lib/sdk/LICENSE') && is_file($vendor . '/hitechcloud/sdk/LICENSE')) {
+    copy($vendor . '/hitechcloud/sdk/LICENSE', $dir . '/lib/sdk/LICENSE');
 }
 copy($root . '/templates/extension/autoload.php', $dir . '/lib/autoload.php');
 echo $dir, "\n";
