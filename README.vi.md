@@ -1,8 +1,20 @@
-# Extension đại lý HiTechCloud cho Paymenter — lõi
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Reseller Core cho Paymenter: Mã PHP dùng chung của chín server extension HiTechCloud cho Paymenter"></p>
 
-[English](README.md)
+# HiTechCloud Reseller Core cho Paymenter
 
-Mã dùng chung của các server extension HiTechCloud cho [Paymenter](https://paymenter.org): bán lại dịch vụ của [my.hitechcloud.vn](https://my.hitechcloud.vn) qua User API công khai. Mỗi nhóm dịch vụ một extension; gói này nằm sẵn trong zip phát hành của từng extension.
+[English](README.md) · **Tiếng Việt**
+
+Thư viện cho các server extension HiTechCloud dành cho [Paymenter](https://paymenter.org). Thư viện bổ sung lớp server gốc, gia hạn khi hoá đơn được trả và lệnh `hitechcloud:import`, dựa trên engine [hitechcloud-reseller-php](https://github.com/hitechcloudvn/hitechcloud-reseller-php) và User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn). Thư viện nằm sẵn trong zip của từng extension; không có tên miền vì Paymenter không có loại extension registrar.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-paymenter-core-vi.pptx), [PDF](docs/presentation/hitechcloud-paymenter-core-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Thư viện cung cấp những gì: Lớp server gốc; Listener gia hạn; Lệnh nhập sản phẩm; Trang khách; Đóng gói extension; Bộ test dùng chung"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Trả hoá đơn đầu → Đặt và trả tiền → Trả hoá đơn gia hạn → Kết thúc dịch vụ"></p>
+
+## Extension theo nhóm dịch vụ
 
 | Repo | Extension | Nhóm |
 |---|---|---|
@@ -41,3 +53,7 @@ bin/build-extension storage /đường/dẫn/paymenter/extensions/Servers
 ## Giấy phép
 
 MIT
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.vi.md)
